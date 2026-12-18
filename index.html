@@ -3,6 +3,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abhinava Archive | Single File Edition</title>
+    <link id="pwa-manifest" rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet">
     <style>
         :root {
@@ -737,6 +740,10 @@
           // self-contained offline database script.
           const firebaseScript = htmlClone.querySelector('script[type="module"]');
           if (firebaseScript) firebaseScript.remove();
+          const pwaManifest = htmlClone.querySelector('#pwa-manifest');
+          if (pwaManifest) pwaManifest.remove();
+          const pwaScript = htmlClone.querySelector('#pwa-sw-script');
+          if (pwaScript) pwaScript.remove();
 
           const logicScript = htmlClone.querySelector('#logic-script');
           if (!logicScript) {
@@ -865,6 +872,15 @@
   }
 
   document.getElementById('alphabetFilter').addEventListener('change', executeSearch);
+</script>
+    <script id="pwa-sw-script">
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Abhinava Archive PWA Ready'))
+        .catch((err) => console.error('SW registration failed:', err));
+    });
+  }
 </script>
 </body>
 </html>
